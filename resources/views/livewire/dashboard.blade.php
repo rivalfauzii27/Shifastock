@@ -1,34 +1,37 @@
 @php
     $user = auth()->user();
     $chipTone = [
-        'crit' => 'bg-rose-600 text-white', 'warn' => 'bg-amber-500 text-amber-950', 'info' => 'bg-brand-600 text-white',
-        'ok' => 'bg-emerald-700 text-white', 'neutral' => 'bg-slate-500 text-white', 'violet' => 'bg-violet-600 text-white', 'idle' => 'bg-slate-200 text-slate-700',
+        'crit' => 'bg-rose-100 text-rose-800', 'warn' => 'bg-amber-100 text-amber-900', 'info' => 'bg-brand-50 text-brand-800',
+        'ok' => 'bg-emerald-100 text-emerald-800', 'neutral' => 'bg-slate-100 text-slate-700', 'idle' => 'bg-slate-100 text-slate-600',
     ];
     $kpiTheme = [
-        'rose' => ['card' => 'border-rose-200 bg-rose-50/70', 'icon' => 'bg-rose-600 text-white', 'value' => 'text-rose-700', 'chip' => 'border-rose-200 text-rose-700', 'now' => 'bg-rose-600', 'past' => 'bg-rose-300'],
-        'amber' => ['card' => 'border-amber-200 bg-amber-50/70', 'icon' => 'bg-amber-500 text-amber-950', 'value' => 'text-amber-700', 'chip' => 'border-amber-200 text-amber-800', 'now' => 'bg-amber-600', 'past' => 'bg-amber-300'],
-        'green' => ['card' => 'border-emerald-200 bg-emerald-50/60', 'icon' => 'bg-emerald-700 text-white', 'value' => 'text-emerald-700', 'chip' => 'border-emerald-200 text-emerald-700', 'now' => 'bg-emerald-600', 'past' => 'bg-emerald-200'],
-        'violet' => ['card' => 'border-violet-200 bg-violet-50/60', 'icon' => 'bg-violet-600 text-white', 'value' => 'text-violet-700', 'chip' => 'border-violet-200 text-violet-700', 'now' => 'bg-violet-600', 'past' => 'bg-violet-300'],
-        'teal' => ['card' => 'border-teal-200 bg-teal-50/60', 'icon' => 'bg-teal-700 text-white', 'value' => 'text-teal-700', 'chip' => 'border-teal-200 text-teal-700', 'now' => 'bg-teal-700', 'past' => 'bg-teal-200'],
-        'slate' => ['card' => 'border-slate-200 bg-white', 'icon' => 'bg-slate-500 text-white', 'value' => 'text-slate-500', 'chip' => 'border-slate-200 text-slate-600', 'now' => 'bg-slate-500', 'past' => 'bg-slate-200'],
+        // Only a card that needs action today keeps a tint; the rest are white and carry colour in the icon, value and chip.
+        'rose' => ['card' => 'border-rose-200 bg-rose-50/50', 'icon' => 'bg-rose-100 text-rose-700', 'value' => 'text-rose-700', 'chip' => 'border-rose-200 text-rose-700', 'now' => 'bg-rose-500', 'past' => 'bg-rose-200'],
+        'amber' => ['card' => 'border-slate-200 bg-white', 'icon' => 'bg-amber-100 text-amber-800', 'value' => 'text-amber-700', 'chip' => 'border-amber-200 text-amber-800', 'now' => 'bg-amber-500', 'past' => 'bg-amber-200'],
+        'green' => ['card' => 'border-slate-200 bg-white', 'icon' => 'bg-emerald-100 text-emerald-700', 'value' => 'text-emerald-700', 'chip' => 'border-emerald-200 text-emerald-700', 'now' => 'bg-emerald-500', 'past' => 'bg-emerald-200'],
+        'brand' => ['card' => 'border-slate-200 bg-white', 'icon' => 'bg-brand-50 text-brand-700', 'value' => 'text-slate-900', 'chip' => 'border-slate-200 text-slate-600', 'now' => 'bg-brand-600', 'past' => 'bg-brand-200'],
+        'slate' => ['card' => 'border-slate-200 bg-white', 'icon' => 'bg-slate-100 text-slate-500', 'value' => 'text-slate-500', 'chip' => 'border-slate-200 text-slate-600', 'now' => 'bg-slate-500', 'past' => 'bg-slate-200'],
     ];
-    $groupRow = ['segera' => 'border-rose-200 bg-rose-50/60', 'pantau' => 'border-amber-200 bg-amber-50/50', 'menunggu' => 'border-brand-100 bg-brand-50/50'];
+    // Rows stay white and status lives in the chip; only the first urgent action gets a solid button.
+    $groupRow = ['segera' => 'border-slate-200 bg-white', 'pantau' => 'border-slate-200 bg-white', 'menunggu' => 'border-slate-200 bg-white'];
     $groupButton = [
-        'segera' => 'border-rose-600 bg-rose-600 text-white hover:bg-rose-700',
-        'pantau' => 'border-amber-300 bg-white text-amber-800 hover:bg-amber-50',
-        'menunggu' => 'border-brand-200 bg-white text-brand-800 hover:bg-brand-50',
+        'segera' => 'border-rose-300 bg-white text-rose-700 hover:bg-rose-50',
+        'pantau' => 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+        'menunggu' => 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
     ];
-    $tabActive = ['semua' => 'border-slate-800 bg-slate-800 text-white', 'segera' => 'border-rose-600 bg-rose-600 text-white', 'pantau' => 'border-amber-500 bg-amber-500 text-amber-950', 'menunggu' => 'border-brand-600 bg-brand-600 text-white'];
-    $stepNode = ['ok' => 'bg-emerald-700 text-white', 'info' => 'bg-brand-600 text-white', 'warn' => 'bg-amber-500 text-amber-950', 'idle' => 'border-2 border-dashed border-slate-400 bg-slate-100 text-slate-600'];
-    $bucketTone = ['expired' => 'bg-rose-600 text-white', 'd30' => 'bg-amber-500 text-amber-950', 'd60' => 'bg-yellow-500 text-yellow-950', 'later' => 'bg-slate-500 text-white'];
-    $bucketWhen = ['expired' => 'text-rose-700', 'd30' => 'text-amber-700', 'd60' => 'text-yellow-800', 'later' => 'text-slate-600'];
-    $zoneTone = ['expired' => 'bg-rose-100 text-rose-800', 'd30' => 'bg-amber-100 text-amber-800', 'd60' => 'bg-yellow-100 text-yellow-800', 'later' => 'bg-slate-200 text-slate-700'];
-    $locationTone = [['tile' => 'bg-brand-600', 'box' => 'bg-brand-50/70'], ['tile' => 'bg-teal-700', 'box' => 'bg-teal-50/70'], ['tile' => 'bg-slate-600', 'box' => 'bg-slate-50']];
+    $urgentButton = 'border-rose-600 bg-rose-600 text-white hover:bg-rose-700';
+    $tabActive = ['semua' => 'border-slate-800 bg-slate-800 text-white', 'segera' => 'border-slate-800 bg-slate-800 text-white', 'pantau' => 'border-slate-800 bg-slate-800 text-white', 'menunggu' => 'border-slate-800 bg-slate-800 text-white'];
+    $stepNode = ['ok' => 'bg-emerald-100 text-emerald-800', 'info' => 'bg-brand-100 text-brand-800', 'warn' => 'bg-amber-100 text-amber-900', 'idle' => 'border-2 border-dashed border-slate-300 bg-white text-slate-500'];
+    $bucketTone = ['expired' => 'bg-rose-600 text-white', 'd30' => 'bg-amber-500 text-amber-950', 'd60' => 'bg-amber-200 text-amber-900', 'later' => 'bg-slate-300 text-slate-700'];
+    $bucketWhen = ['expired' => 'text-rose-700', 'd30' => 'text-amber-700', 'd60' => 'text-amber-700', 'later' => 'text-slate-600'];
+    $zoneTone = ['expired' => 'bg-rose-50 text-rose-700', 'd30' => 'bg-amber-50 text-amber-800', 'd60' => 'bg-amber-50/50 text-amber-700', 'later' => 'bg-slate-100 text-slate-600'];
+    $locationTone = [['tile' => 'bg-slate-700', 'box' => 'bg-slate-50'], ['tile' => 'bg-slate-700', 'box' => 'bg-slate-50'], ['tile' => 'bg-slate-700', 'box' => 'bg-slate-50']];
+    // Outgoing stock is the main line; the others stay thin and quiet.
     $series = [
-        'receipts' => ['label' => 'Penerimaan', 'color' => '#10b981', 'fill' => 'rgba(16,185,129,0.14)', 'chip' => 'bg-emerald-50 text-emerald-700'],
-        'transfers' => ['label' => 'Transfer', 'color' => '#3277B2', 'fill' => 'rgba(50,119,178,0.14)', 'chip' => 'bg-brand-50 text-brand-800'],
-        'issues' => ['label' => 'Pengeluaran & impor', 'color' => '#f59e0b', 'fill' => 'rgba(245,158,11,0.14)', 'chip' => 'bg-amber-50 text-amber-800'],
-        'adjustments' => ['label' => 'Retur & penyesuaian', 'color' => '#8b5cf6', 'fill' => null, 'chip' => 'bg-violet-50 text-violet-800'],
+        'receipts' => ['label' => 'Penerimaan', 'color' => '#10b981', 'fill' => null, 'chip' => 'bg-slate-100 text-slate-700'],
+        'transfers' => ['label' => 'Transfer', 'color' => '#64748b', 'fill' => null, 'chip' => 'bg-slate-100 text-slate-700'],
+        'issues' => ['label' => 'Pengeluaran & impor', 'color' => '#3277B2', 'fill' => 'rgba(50,119,178,0.12)', 'chip' => 'bg-slate-100 text-slate-700'],
+        'adjustments' => ['label' => 'Retur & penyesuaian', 'color' => '#94a3b8', 'fill' => null, 'dash' => true, 'chip' => 'bg-slate-100 text-slate-700'],
     ];
     $sectionCard = 'min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm';
 @endphp
@@ -72,7 +75,7 @@
             ],
             [
                 'key' => 'kedaluwarsa', 'label' => 'Kedaluwarsa', 'icon' => 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
-                'theme' => $stats['expired'] + $stats['expiring'] > 0 ? 'violet' : 'green',
+                'theme' => $stats['expired'] > 0 ? 'rose' : ($stats['expiring'] > 0 ? 'amber' : 'green'),
                 'chip' => $stats['expired'] > 0 ? 'Segera' : ($stats['expiring'] > 0 ? 'Pantau' : 'Aman'),
                 'value' => $stats['expired'] + $stats['expiring'], 'unit' => 'batch berstok, ≤ '.$expiryWarningMonths.' bulan', 'buckets' => true,
                 'foot' => $stats['expired'] > 0 ? $stats['expired'].' sudah lewat ED, masih tercatat stok' : 'Tidak ada yang lewat ED',
@@ -80,7 +83,7 @@
             ],
             [
                 'key' => 'kesehatan', 'label' => 'Kesehatan stok', 'icon' => 'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z',
-                'theme' => $hasMonitoringParameters ? 'teal' : 'slate', 'chip' => $hasMonitoringParameters ? ($healthPct === 100 ? 'Aman' : 'Info') : 'Belum diatur',
+                'theme' => $hasMonitoringParameters ? 'brand' : 'slate', 'chip' => $hasMonitoringParameters ? ($healthPct === 100 ? 'Aman' : 'Info') : 'Belum diatur',
                 'value' => $healthPct === null ? '–' : $healthPct.'%', 'unit' => $hasMonitoringParameters ? $stats['aman'].' dari '.$stats['tracked'].' item aman' : 'belum ada batas minimum', 'ring' => $hasMonitoringParameters,
                 'foot' => $stats['stocked'].' dari '.$stats['activeMedicines'].' obat aktif berstok',
                 'url' => $user->can('view-reports') ? route('preview.reports') : null,
@@ -155,7 +158,7 @@
                     @endif
                     @if($kpi['ring'] ?? false)
                         <svg class="h-[58px] w-[58px] shrink-0 -rotate-90" viewBox="0 0 40 40" role="img" aria-label="Kesehatan stok {{ $kpi['value'] }}: {{ $stats['aman'] }} aman, {{ $stats['menipis'] }} menipis, {{ $stats['kosong'] }} kosong">
-                            <circle cx="20" cy="20" r="16" fill="none" stroke="#ccfbf1" stroke-width="5" />
+                            <circle cx="20" cy="20" r="16" fill="none" stroke="#e2e8f0" stroke-width="5" />
                             @foreach($ringSegments as $segment)
                                 <circle cx="20" cy="20" r="16" fill="none" stroke="{{ $segment['color'] }}" stroke-width="5" stroke-dasharray="{{ $segment['dash'] }}" stroke-dashoffset="{{ $segment['offset'] }}" />
                             @endforeach
@@ -181,7 +184,7 @@
         <section aria-labelledby="judul-tindak-lanjut" class="{{ $sectionCard }} flex flex-col lg:col-span-12 xl:col-span-5" data-stock-alerts>
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-rose-100 text-rose-700">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>
                     </span>
                     <h2 id="judul-tindak-lanjut" class="text-base font-extrabold text-slate-900">Perlu Ditindaklanjuti</h2>
@@ -211,7 +214,7 @@
                                 <p class="mt-0.5 text-xs text-slate-600 lg:truncate">{{ $item['meta'] }}</p>
                             </div>
                             @if($item['action'])
-                                <a href="{{ $item['actionUrl'] }}" class="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-2.5 text-xs font-extrabold lg:min-h-[30px] {{ $groupButton[$item['group']] }}">{{ $item['action'] }}</a>
+                                <a href="{{ $item['actionUrl'] }}" class="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-2.5 text-xs font-extrabold lg:min-h-[30px] {{ $loop->first && $item['group'] === 'segera' ? $urgentButton : $groupButton[$item['group']] }}">{{ $item['action'] }}</a>
                             @endif
                         </li>
                     @endforeach
@@ -238,7 +241,7 @@
         <div class="flex min-w-0 flex-col gap-4 lg:col-span-7 xl:col-span-4">
             <section aria-labelledby="judul-aktivitas" class="{{ $sectionCard }}">
                 <div class="flex items-center gap-2.5">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-indigo-100 text-indigo-700">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
                     </span>
                     <div class="min-w-0">
@@ -267,7 +270,7 @@
                                     @if($meta['fill'])<path d="{{ $chart['geometry']['paths'][$key]['area'] }}" fill="{{ $meta['fill'] }}" stroke="none" />@endif
                                 @endforeach
                                 @foreach(array_reverse($series, true) as $key => $meta)
-                                    <path d="{{ $chart['geometry']['paths'][$key]['line'] }}" fill="none" stroke="{{ $meta['color'] }}" stroke-width="{{ $meta['fill'] ? '2.5' : '2' }}" @if(! $meta['fill']) stroke-dasharray="5 4" @endif vector-effect="non-scaling-stroke" />
+                                    <path d="{{ $chart['geometry']['paths'][$key]['line'] }}" fill="none" stroke="{{ $meta['color'] }}" stroke-width="{{ $meta['fill'] ? '2.5' : '1.75' }}" @if($meta['dash'] ?? false) stroke-dasharray="5 4" @endif vector-effect="non-scaling-stroke" />
                                 @endforeach
                             </svg>
                             @foreach(collect($chart['geometry']['dots'])->sortBy(fn ($dot) => array_search($dot['series'], array_keys(array_reverse($series, true)))) as $dot)
@@ -285,7 +288,7 @@
 
             <section aria-labelledby="judul-alur" class="{{ $sectionCard }} flex flex-1 flex-col">
                 <div class="flex items-center gap-2.5">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-teal-100 text-teal-700">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" /><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" /><path d="m9 14 2 2 4-4" /></svg>
                     </span>
                     <h2 id="judul-alur" class="text-base font-extrabold text-slate-900">Alur Kerja Hari Ini</h2>
@@ -294,7 +297,7 @@
                 <div class="relative mt-3.5 hidden sm:block">
                     @foreach($steps as $index => $step)
                         @if(! $loop->last)
-                            <span aria-hidden="true" class="absolute top-[15px] h-1 rounded-full {{ $step['done'] ? 'bg-emerald-500' : 'bg-slate-200' }}" style="left: calc({{ (100 / $stepCount) * ($index + 0.5) }}% + 22px); width: calc({{ 100 / $stepCount }}% - 44px)"></span>
+                            <span aria-hidden="true" class="absolute top-[15px] h-1 rounded-full {{ $step['done'] ? 'bg-emerald-300' : 'bg-slate-200' }}" style="left: calc({{ (100 / $stepCount) * ($index + 0.5) }}% + 22px); width: calc({{ 100 / $stepCount }}% - 44px)"></span>
                         @endif
                     @endforeach
                 <ol class="grid" style="grid-template-columns: repeat({{ $stepCount }}, minmax(0, 1fr))">
@@ -317,7 +320,7 @@
                         <li class="flex items-stretch gap-3">
                             <div class="flex shrink-0 flex-col items-center">
                                 <span class="grid h-[34px] w-[34px] place-items-center rounded-full text-[13px] font-extrabold {{ $stepNode[$step['tone']] }}">{{ $step['done'] ? '✓' : (isset($step['progress']) ? $step['progress'].'%' : ($step['tone'] === 'warn' ? '!' : $index + 1)) }}</span>
-                                @if(! $loop->last)<span class="my-1 block min-h-2.5 w-[3px] flex-1 rounded-full {{ $step['done'] ? 'bg-emerald-500' : 'bg-slate-200' }}" aria-hidden="true"></span>@endif
+                                @if(! $loop->last)<span class="my-1 block min-h-2.5 w-[3px] flex-1 rounded-full {{ $step['done'] ? 'bg-emerald-300' : 'bg-slate-200' }}" aria-hidden="true"></span>@endif
                             </div>
                             <div class="min-w-0 pb-3 pt-1">
                                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -337,13 +340,13 @@
             <section id="kedaluwarsa" aria-labelledby="judul-radar" class="{{ $sectionCard }}">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex min-w-0 items-center gap-2.5">
-                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-100 text-violet-700">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2" /><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" /></svg>
                         </span>
                         <h2 id="judul-radar" class="whitespace-nowrap text-base font-extrabold text-slate-900">Radar Kedaluwarsa</h2>
                     </div>
                     {{-- On 1280-1535 px the column is narrow, so the link keeps only its arrow there. --}}
-                    @if($expiryUrl)<a href="{{ $expiryUrl }}" class="shrink-0 whitespace-nowrap text-xs font-extrabold text-violet-700 hover:underline" title="Semua batch kedaluwarsa"><span class="xl:sr-only 2xl:not-sr-only">Semua </span>→</a>@endif
+                    @if($expiryUrl)<a href="{{ $expiryUrl }}" class="shrink-0 whitespace-nowrap text-xs font-extrabold text-brand-700 hover:underline" title="Semua batch kedaluwarsa"><span class="xl:sr-only 2xl:not-sr-only">Semua </span>→</a>@endif
                 </div>
                 @if(count($radar['markers']))
                     <div class="relative mt-7" aria-hidden="true">
@@ -373,7 +376,7 @@
                         @endforeach
                     </ul>
                     @if($radar['more'] > 0 && $expiryUrl)
-                        <a href="{{ $expiryUrl }}" class="mt-1.5 block text-xs font-extrabold text-violet-700 hover:underline">Lihat {{ $radar['more'] }} lainnya →</a>
+                        <a href="{{ $expiryUrl }}" class="mt-1.5 block text-xs font-extrabold text-brand-700 hover:underline">Lihat {{ $radar['more'] }} lainnya →</a>
                     @endif
                 @else
                     <p class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">Tidak ada batch berstok yang lewat ED atau kedaluwarsa dalam {{ $expiryWarningMonths }} bulan.</p>
@@ -382,7 +385,7 @@
 
             <section aria-labelledby="judul-lokasi" class="{{ $sectionCard }} flex flex-1 flex-col gap-2">
                 <div class="mb-1 flex items-center gap-2.5">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-sky-100 text-sky-700">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18" /><path d="M5 21V8l7-5 7 5v13" /><path d="M9 21v-6h6v6" /></svg>
                     </span>
                     <h2 id="judul-lokasi" class="text-base font-extrabold text-slate-900">Kondisi per Lokasi</h2>

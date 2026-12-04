@@ -330,7 +330,7 @@ final class DashboardSummary
         foreach ($expiries->where('days', '<', 0) as $row) {
             $expiryUrl = $canExpiry ? route('preview.expiry', ['search' => $row->code, 'status' => 'expired']) : null;
             $items[] = [
-                'group' => 'segera', 'rank' => 2, 'kind' => 'expiry', 'chip' => 'Lewat ED', 'tone' => 'violet',
+                'group' => 'segera', 'rank' => 2, 'kind' => 'expiry', 'chip' => 'Lewat ED', 'tone' => 'crit',
                 'title' => $row->name.' · '.$row->batch, 'url' => $expiryUrl, 'location' => $row->location,
                 'meta' => $row->location.' · '.Quantity::format($row->quantity).($row->unit ? ' '.$row->unit : '').' · ED '.$this->date($row->expiry_date).', masih tercatat stok',
                 'action' => $canAdjust ? 'Catat kondisi khusus' : ($expiryUrl ? 'Lihat batch' : null),
@@ -357,7 +357,7 @@ final class DashboardSummary
         foreach ($expiries->whereBetween('days', [0, 30]) as $row) {
             $expiryUrl = $canExpiry ? route('preview.expiry', ['search' => $row->code, 'status' => 'near']) : null;
             $items[] = [
-                'group' => 'pantau', 'rank' => 3, 'kind' => 'expiry', 'chip' => 'ED '.$row->days.' hari', 'tone' => 'violet',
+                'group' => 'pantau', 'rank' => 3, 'kind' => 'expiry', 'chip' => 'ED '.$row->days.' hari', 'tone' => 'warn',
                 'title' => $row->name.' · '.$row->batch, 'url' => $expiryUrl, 'location' => $row->location,
                 'meta' => $row->location.' · '.Quantity::format($row->quantity).($row->unit ? ' '.$row->unit : '').' · ED '.$this->date($row->expiry_date).' · dahulukan saat dipakai',
                 'action' => $expiryUrl ? 'Lihat batch' : null, 'actionUrl' => $expiryUrl,

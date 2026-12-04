@@ -21,7 +21,7 @@ Per 4 Desember 2026:
 
 | Area | Fitur |
 | --- | --- |
-| Dashboard | Muat satu layar 1920×1080 dan menyegarkan diri tiap menit. Kartu stok kosong, menipis, kedaluwarsa, dan kesehatan stok dengan tren 7 hari; daftar tindak lanjut bertab; grafik aktivitas; alur pemeriksaan hari ini; radar kedaluwarsa termasuk batch yang sudah lewat; serta kondisi per lokasi |
+| Dashboard | Muat satu layar 1920×1080 dan menyegarkan diri tiap menit. Kartu stok kosong, menipis, kedaluwarsa, dan kesehatan stok dengan tren 7 hari; daftar tindak lanjut bertab; grafik aktivitas; alur pemeriksaan hari ini; radar kedaluwarsa termasuk batch yang sudah lewat; serta kondisi per lokasi. Warna hanya menandai status: merah untuk yang perlu segera ditangani, kuning untuk dipantau, hijau untuk aman. Baris tindak lanjut berlatar putih dan hanya tindakan teratas yang memakai tombol merah penuh |
 | Monitoring Stok | Satu baris per obat dengan semua lokasi berdampingan, kartu KPI yang sekaligus menjadi filter, serta tab stok minimum, kedaluwarsa, dan hasil pemeriksaan terakhir. Kekurangan diisi dari lokasi penerimaan hanya bila stoknya di atas minimum lokasi itu sendiri; sisanya menjadi estimasi pesanan PBF. Rencana transfer membuka form transfer yang sudah terisi, dan daftar pesanan/permintaan dapat disalin |
 | Monitoring Kedaluwarsa | Tab yang sama dengan Monitoring Stok ditambah tampilan Semua batch, kartu KPI, pencarian, pilihan lokasi, dan rentang tanggal |
 | Master obat | Pencarian, verifikasi, status aktif, preview/import referensi, satuan stok, konversi kemasan beli per obat, dan unduhan template Excel untuk review master |
@@ -139,7 +139,7 @@ Master obat dapat dimasukkan melalui menu Data Obat, termasuk preview/import ref
 
 ### Hasil Terakhir
 
-PHPUnit dan build dijalankan ulang pada 4 Desember 2026 setelah penyelarasan label. Pengujian browser, transaksi bersamaan, dan black box terakhir dijalankan pada 9–10 November 2026, sebelum perubahan itu. Semua pengujian tulis memakai database sementara yang langsung dihapus; data klinik dan UAT tidak disentuh.
+PHPUnit dan build dijalankan ulang pada 4 Desember 2026 setelah penyelarasan label dan perubahan warna dashboard. Pengujian browser, transaksi bersamaan, dan black box terakhir dijalankan pada 9–10 November 2026, sebelum kedua perubahan itu. Semua pengujian tulis memakai database sementara yang langsung dihapus; data klinik dan UAT tidak disentuh.
 
 | Pengujian | Hasil |
 | --- | --- |
